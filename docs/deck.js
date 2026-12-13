@@ -6,7 +6,7 @@ const eventUrl = 'https://lee3q.github.io/ooo-seed-1213/';
 function reading(index) {
   const note = notes[index];
   return {
-    label: index ? '요구사항 정리' : '컨텍스트 관리',
+    label: index ? '스펙과 구현 분리' : '컨텍스트 관리',
     tag: '작업 노트 0' + (index + 1) + '　/　' + note.querySelector('h3').textContent,
     title: note.querySelector('p').innerHTML,
     style: 'sentence',
@@ -16,82 +16,66 @@ function reading(index) {
 
 const slides = [
   {
-    label:'시작', tag:'12.13 (일)　15:30 – 18:30　/　OOO Seed 1기',
-    title:'여섯 시에 무엇을<br><em>보여주고 싶나요?</em>',
-    body:'자리 번호를 확인하고 출석해 주세요.<br>오늘 해보고 싶은 일 하나를 떠올려 보세요.',
-    qr:'event', caption:'오늘의 시간표와 안내'
+    label:'시작', tag:'OOO Seed 1기　/　12.13 (일)　15:30 – 18:30',
+    title:'AI랑 일하다가<br><em>또 같은 데서 막혔나요?</em>',
+    body:'오늘은 두 가지를 해볼게요.<br>언제 대화를 끊고, 무엇을 새로 넘길까요?',
+    qr:'event', caption:'발표 다시 보기 · 예문'
   },
-  reading(0), reading(1),
+  reading(0),
   {
-    label:'회의록 사례', tag:'15:34　/　Ouroboros 설계 예시 · 회의록 도구',
-    title:'확인도 안 했는데 <em>벌써 저장됐어요.</em>',
+    label:'새 대화로 인계', tag:'01　/　스마트 존 · 컨텍스트 관리',
+    title:'“또 자동 저장을 켰네?”',
+    body:'작업이 바뀌거나 같은 오류가 반복되면 잠깐 멈춰요.<br>새 대화에 이 세 줄만 가져가 볼게요.',
+    example:'조건　확인 버튼을 누른 뒤에만 저장한다.<br>결과　미리보기를 열자 파일이 생겼다.<br>다음　미리보기에서 저장을 호출하는 곳을 찾는다.'
+  },
+  reading(1),
+  {
+    label:'스펙 예시', tag:'02　/　회의록 도구 · SPEC.md',
+    title:'저장은 <em>언제</em> 해도 될까요?',
+    body:'“아직 코드는 쓰지 말고, 애매한 점부터 물어봐 줘.”',
     extra:`<div class="flow">
-      <div><strong>Interview · 질문</strong>언제 저장해도 될까요?</div>
-      <div><strong>Seed · 조건</strong>이름을 지우고 사람이 확인한 뒤에만 저장해요.</div>
-      <div><strong>Run · 구현과 확인</strong>확인 전엔 파일이 없고, 저장한 파일엔 이름이 없는지 봐요.</div>
+      <div><strong>목표</strong>회의 내용을 요약해 보여준다.</div>
+      <div><strong>제약</strong>이름을 가리고 사람이 확인한 뒤에만 저장한다.</div>
+      <div><strong>완료 기준</strong>확인 전 파일 0개. 저장한 뒤 파일 속 이름 0개.</div>
     </div>`
   },
   {
-    label:'출석 질문', tag:'15:36　/　출석 시트 실습 · 가상 데이터',
-    title:'두 사람이 <em>3-2</em>로 출석했다면?',
-    body:'두 번째 기록으로 덮어쓰면 처음에 누가 앉았는지 알 수 없어요.',
-    example:'두 기록은 그대로 두고, 겹친 자리에만 표시해 봅시다.'
+    label:'새 대화에서 구현', tag:'02　/　스펙만 새 대화로',
+    title:'“이 스펙대로 만들고<br><em>두 조건을 확인해 줘.</em>”',
+    body:'평소 쓰는 AI에 스펙을 붙여 넣으면 돼요.',
+    example:'Ouroboros를 쓴다면　Interview로 질문하고 → Seed로 스펙을 확정하고 → Run에서 새로 실행해요.'
   },
   {
-    label:'출석 대조', tag:'15:38　/　가상 데이터 · 출석 시트 예시',
-    title:'어떤 자리를 <em>다시 확인</em>해야 할까요?', style:'demo-title', demo:true
+    label:'도움 요청', tag:'현장 안내　/　화이트보드에서 테이블 번호 확인',
+    title:'“<em>3번 테이블</em>로 와 주세요.”',
+    body:'디스코드에 한 줄 남기면 스태프가 찾아갑니다.',
+    example:'인터넷이 끊기면 손을 들어 주세요.'
   },
   {
-    label:'도움 요청', tag:'15:40　/　현장 안내',
-    title:'도움이 필요할 때도 <em>3-2</em>',
-    body:'메인테이너가 찾아갈 수 있게 현장에서 안내한 디스코드 채널에 자리 번호와 질문을 적어 주세요.',
-    example:'[3-2] 확인 전에 회의록이 저장돼요. 어디부터 볼까요?',
-    extra:'<p class="signal">👀 요청 확인　 ✅ 해결　 ·　 접속이 어렵다면 손을 들어 주세요.</p>'
+    label:'자유 모각코', tag:'15:50 – 17:20　/　자유 모각코 90분',
+    title:'지금 하고 싶은 일을<br><em>시작해 보세요.</em>',
+    body:'막히면 디스코드에 “3번 테이블로 와 주세요.”<br>연결이 안 되면 손을 들어 주세요.',
+    qr:'event', caption:'작업 예문 · 발표 다시 보기'
   },
   {
-    label:'테이블 소개', tag:'15:45 – 15:55　/　같은 테이블이 한 조예요',
-    title:'오늘 <em>어디까지 되면</em> 좋을까요?',
-    body:'조장을 한 분 정하고 돌아가며 이름과 만들 것,<br>직접 확인할 장면 하나를 이야기해 주세요.',
-    example:'“저는 민지예요. 회의록 도구에서 확인 버튼을 누르기 전엔 파일이 안 생기는지 볼 거예요.”'
+    label:'작업 공유', tag:'17:20 – 17:30　/　쉬는 시간 · #seed-오프라인',
+    title:'오늘 <em>어디까지</em> 해보셨어요?',
+    body:'한 줄이나 화면 한 장이면 충분해요. 글만 남겨도 좋아요.<br>직접 보여주고 싶다면 “발표할게요”를 덧붙여 주세요.',
+    example:'“회의록 미리보기까지 만들었어요. 이름 가리기는 아직 테스트 중이에요.”'
   },
   {
-    label:'자유 모각코', tag:'15:55 – 18:00　/　자유 모각코',
-    title:'이제 각자 만들어 봐요.',
-    body:'막히면 디스코드에 <em>[자리 번호] + 질문</em><br>👀 요청 확인　 ✅ 해결',
-    example:'18:00에 모여 처음 정한 장면을 함께 봐요.',
-    qr:'event', caption:'시간표 · 도움 요청 · 기록 방법'
+    label:'자율 발표', tag:'17:30 – 18:10　/　희망자 발표',
+    title:'오늘 해본 일 <em>하나만</em> 보여주세요.',
+    body:'무엇을 해봤나요? 어디가 재미있거나 어려웠나요?',
+    example:'궁금한 작업에는 디스코드 댓글로 말을 걸어 보세요.'
   },
   {
-    label:'작업 기록', tag:'18:00 – 18:15　/　#seed-오프라인',
-    title:'처음 말한 대로 <em>됐나요?</em>',
-    body:'조장은 ‘모각코’ 태그로 <em>[12/13] 3번 테이블</em>처럼 글 하나를 열어요. 각자 이름과 오늘 한 일을 한두 문장으로 댓글에 남겨요. 링크는 선택이에요.',
-    example:'민지 · 확인 전엔 파일이 생기지 않았어요. 다음엔 이름이 잘 지워지는지 볼 거예요.'
-  },
-  {
-    label:'조별 공유', tag:'18:15 – 18:25　/　조장 한 분당 1분',
-    title:'다른 조에 들려줄 <em>장면 하나</em>',
-    body:'댓글에서 하나를 골라, 무엇을 해봤고 무엇을 알게 됐는지 들려주세요. 아직 막힌 이야기도 좋아요.',
-    example:'“저희 조는 자동 저장을 껐는데도 파일이 생겨서 찾아봤더니, 임시 저장이 따로 있었어요.”'
-  },
-  {
-    label:'마무리', tag:'18:25 – 18:30　/　만족도 조사',
-    title:'다음에도 <em>함께 하고 싶은 것</em>은?',
-    body:'오늘 도움이 된 순간 하나를 알려 주세요.<br>설문에 좌석 번호 항목이 있다면 출석 때와 같은 번호를 써 주세요.',
-    example:'다시 만나고 싶다면 #seed-오프라인에 ‘번개’ 태그로 새 글을 열어 보세요.'
+    label:'자유 네트워킹', tag:'18:10 – 18:30　/　자유 네트워킹과 정리',
+    title:'“아까 그 부분,<br><em>어떻게 만드셨어요?</em>”',
+    body:'직접 물어봐도, 디스코드에서 이어가도 좋아요.<br>18:30에 마칩니다. 함께해 주셔서 고맙습니다.',
+    qr:'event', caption:'두 글과 발표 다시 보기'
   }
 ];
-
-// All records are examples. Keep both entries when a seat occurs twice.
-const attendance = ['3-2','3-3','3-2'];
-const surveys = ['3-2','3-3','4-1'];
-function comparison(reveal) {
-  return [...new Set([...attendance,...surveys])].map(seat => {
-    const count = attendance.filter(value => value === seat).length;
-    const survey = surveys.includes(seat);
-    const result = count > 1 ? '중복 · 두 건 유지' : !count ? '출석 기록 없음' : !survey ? '설문 미응답' : '일치';
-    return `<div class="check"><b>${seat}</b><span>출석 ${count}건 · 설문 ${survey ? '있음' : '없음'}</span><span>${reveal ? result : '？'}</span></div>`;
-  }).join('');
-}
 
 let current = 0;
 const jump = el('jump');
@@ -107,23 +91,14 @@ function show(n) {
     ${item.body ? '<p>' + item.body + '</p>' : ''}
     ${item.example ? '<p class="example">' + item.example + '</p>' : ''}
     ${item.extra || ''}
-    ${item.demo ? '<div id="records">' + comparison(false) + '</div><button id="reveal" aria-pressed="false">대조 결과 보기</button>' : ''}
   </div>${qr}`;
-  if (item.demo) {
-    const button = el('reveal');
-    button.onclick = () => {
-      const reveal = button.getAttribute('aria-pressed') === 'false';
-      el('records').innerHTML = comparison(reveal);
-      button.setAttribute('aria-pressed',String(reveal));
-      button.textContent = reveal ? '결과 가리기' : '대조 결과 보기';
-    };
-  }
+  if (location.protocol === 'https:') history.replaceState(null, '', '#slide-' + (current+1));
   jump.selectedIndex = current;
   el('count').textContent = (current+1) + ' / ' + slides.length;
   el('progress').style.width = (current+1)/slides.length*100 + '%';
   el('prev').disabled = !current;
   el('next').textContent = current === slides.length-1 ? '끝내기' : '다음';
-  // Replacing a focused QR link or demo button sends keyboard focus to the body.
+  // Replacing a focused QR link sends keyboard focus to the body.
   if (deck.open && (!deck.contains(document.activeElement) || document.activeElement.disabled)) {
     el('next').focus({preventScroll:true});
   }
@@ -146,7 +121,7 @@ deck.onkeydown = event => {
 // A shared presentation link opens at the requested scene; the event QR stays on the guide.
 function openLinkedSlide() {
   const requested = location.hash.match(/^#slide-(\d+)$/);
-  if (!requested) return;
+  if (!requested) { if (deck.open) deck.close(); return; }
   const n = Number(requested[1]);
   if (n < 1 || n > slides.length) return;
   if (deck.open) show(n - 1);
@@ -156,7 +131,8 @@ function openLinkedSlide() {
   }
 }
 deck.addEventListener('close', () => {
-  if (location.hash.startsWith('#slide-')) history.replaceState(null, '', location.pathname + location.search);
+  current = 0;
+  if (location.hash.startsWith('#slide-')) history.replaceState(null, '', location.href.split('#')[0]);
 });
 window.addEventListener('hashchange', openLinkedSlide);
 openLinkedSlide();
