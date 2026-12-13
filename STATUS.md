@@ -12,4 +12,4 @@
 ## 🤖 AI 실행 맥락
 - 마지막 커밋: main
 - 지금 손댄 파일: docs/index.html, docs/style.css, docs/deck.js, docs/survey-qr.png, STATE.md, STATUS.md
-- 다음 할 일: 현장에서 3장 시간표, 4장 안내 QR, 18:30 KST까지 열리는 만족도 조사 QR 화면 확인
+- 다음 할 일: 현장에서 3장 시간표, 4장 안내 QR, 19:00 KST까지 열리는 만족도 조사 QR 화면 확인
