@@ -131,3 +131,15 @@ body:has(dialog[open]){overflow:hidden}
  #slide{padding:1.5vh 0}.flow{font-size:.91em;line-height:1.4}
  #reveal{margin-top:.55em;padding:8px 14px}
 }
+
+.notes p{font-size:clamp(1.2rem,2.1vw,1.75rem);font-weight:700;line-height:1.45}
+.schedule{list-style:none;margin:0;padding:0;font-size:clamp(1rem,2vw,1.4rem)}
+.schedule li{display:grid;grid-template-columns:7em 1fr;gap:.6em;padding:.62em 0;align-items:baseline}
+.schedule li+li,.instructions p+p{border-top:1px solid var(--line)}
+.schedule time{font-size:1em;font-variant-numeric:tabular-nums;white-space:nowrap}
+#slide .schedule{font-size:1.1em}
+#slide .schedule li{padding:.42em 0}
+#slide h2.rule{font-size:clamp(1.75rem,min(6.3vw,11vh),9rem);line-height:1.36}
+.instructions p{display:grid;grid-template-columns:2.7em 1fr;padding:.55em 0}
+.instructions em{font-weight:700}
+@media(max-width:550px){.schedule li{grid-template-columns:6.4em 1fr}#slide .schedule{font-size:.95em}}
