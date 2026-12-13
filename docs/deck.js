@@ -2,6 +2,17 @@ const el = id => document.getElementById(id);
 const deck = el('deck');
 const notes = [...document.querySelectorAll('.notes a')];
 const eventUrl = 'https://lee3q.github.io/ooo-seed-1213/';
+const survey = el('survey');
+const surveyClosesAt = Date.parse(survey.dataset.closesAt);
+const surveySlide = {
+  label: '만족도 조사',
+  tag: 'OOO Seed 1기　/　12.13',
+  title: survey.querySelector('h2').textContent,
+  extra: survey.querySelector('p').outerHTML,
+  qr: 'survey-qr',
+  link: survey.querySelector('a').href,
+  caption: '만족도 조사 열기'
+};
 
 const slides = [
   ...notes.map(note => ({
@@ -29,7 +40,31 @@ const slides = [
 
 let current = 0;
 const jump = el('jump');
-slides.forEach((item, n) => jump.add(new Option(String(n+1).padStart(2,'0') + '　' + item.label,n)));
+function addSlideChoice(item, n) {
+  jump.add(new Option(String(n+1).padStart(2,'0') + '　' + item.label,n));
+}
+slides.forEach(addSlideChoice);
+
+let surveyTimer;
+function syncSurvey() {
+  clearTimeout(surveyTimer);
+  const remaining = surveyClosesAt - Date.now();
+  const isOpen = remaining > 0;
+  survey.hidden = !isOpen;
+  const wasOpen = slides.at(-1) === surveySlide;
+  if (isOpen !== wasOpen) {
+    if (isOpen) {
+      slides.push(surveySlide);
+      addSlideChoice(surveySlide, slides.length - 1);
+    } else {
+      slides.pop();
+      jump.remove(slides.length);
+    }
+    current = Math.min(current, slides.length - 1);
+    if (deck.open) show(current);
+  }
+  if (isOpen) surveyTimer = setTimeout(syncSurvey, Math.min(remaining, 2147483647));
+}
 
 function show(n) {
   current = Math.max(0,Math.min(n,slides.length-1));
@@ -83,4 +118,7 @@ deck.addEventListener('close', () => {
   if (location.hash.startsWith('#slide-')) history.replaceState(null, '', location.href.split('#')[0]);
 });
 window.addEventListener('hashchange', openLinkedSlide);
+window.addEventListener('pageshow', syncSurvey);
+document.addEventListener('visibilitychange', syncSurvey);
+syncSurvey();
 openLinkedSlide();

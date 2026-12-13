@@ -28,6 +28,10 @@ p{color:var(--muted);text-wrap:pretty}
 .hero p{font-size:clamp(1.05rem,1.5vw,1.32rem);line-height:1.6}
 .actions{margin-top:30px;gap:12px}
 .actions a{padding:15px 24px;font-size:1.08rem}
+.survey:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:24px;padding:24px 30px;margin-bottom:20px;background:var(--surface);border:1px solid var(--line);border-radius:16px}
+.survey h2{font-size:clamp(1.4rem,3vw,2.3rem);margin:0 0 8px}
+.survey .primary{margin-top:15px}
+.survey img{width:clamp(120px,19vw,164px);height:auto;border-radius:8px}
 .venue{padding:24px 30px;background:var(--surface);border:1px solid var(--line);border-radius:16px}
 .venue svg{width:26px;fill:none;stroke:var(--green);stroke-width:1.8;flex:none}
 .venue strong{font-size:1.23rem;margin-right:14px}
@@ -108,6 +112,9 @@ body:has(dialog[open]){overflow:hidden}
  .flow{grid-template-columns:1fr;gap:.6em}.flow strong{margin-bottom:0}.check{font-size:.91em;grid-template-columns:12% 1fr 35%}
 }
 @media(max-width:370px){.kicker{font-size:.72rem;gap:5px}.kicker b{font-size:.74rem;white-space:nowrap;padding:2px 5px}.kicker span{padding-left:5px}.hero p{font-size:.94rem}#start{padding:10px}.bar strong:before{content:"OOO"}}
+@media(max-width:480px){
+ .survey:not([hidden]){align-items:start;flex-direction:column;padding:20px;gap:16px}
+}
 @media(max-height:520px) and (orientation:landscape){
  #slide{flex-direction:row;font-size:1rem;align-items:center}#slide h2,#slide .sentence,#slide .demo-title{font-size:1.6rem}.flow{grid-template-columns:repeat(3,1fr)}.qr img{width:24vh}
 }
