@@ -19,8 +19,8 @@ const slides = [
     label:'현장 안내', tag:'디스코드　/　#seed-오프라인',
     title:'질문 · 공유 · 발표',
     extra:`<div class="instructions">
-      <p><em>질문</em> “3번 테이블로 와 주세요.”</p>
-      <p><em>공유</em> 디스코드에 오늘 한 일을 올려요.</p>
+      <p><em>질문</em> “3조로 와 주세요.”</p>
+      <p><em>공유</em> 우리 조 스레드에 오늘 한 일을 올려요.</p>
       <p><em>발표</em> 희망자 전원 → 각 조에서 이모지 반응을 가장 많이 받은 분</p>
     </div>`,
     qr:'event', caption:'시간표 · 발표 다시 보기'
